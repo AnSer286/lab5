@@ -14,3 +14,22 @@ def task1():
     btn = tk.Button(win, text="Вывести текст", command=show_text)
     btn.pack()
 
+
+def task2():
+    win = tk.Toplevel(root)
+    win.title("Задание 2 - Listbox")
+    listbox = tk.Listbox(win)
+    for item in ["Яблоко", "Банан", "Апельсин"]:
+        listbox.insert(tk.END, item)
+    listbox.pack()
+
+    def show_selection():
+        try:
+            selected = listbox.get(listbox.curselection())
+            print(selected)
+        except:
+            print("Ничего не выбрано")
+
+    btn = tk.Button(win, text="Показать выбранное", command=show_selection)
+    btn.pack()
+
