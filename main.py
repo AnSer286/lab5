@@ -33,3 +33,13 @@ def task2():
     btn = tk.Button(win, text="Показать выбранное", command=show_selection)
     btn.pack()
 
+
+def task3():
+    win = tk.Toplevel(root)
+    win.title("Задание 3 - Меню")
+    menubar = tk.Menu(win)
+    file_menu = tk.Menu(menubar, tearoff=0)
+    file_menu.add_command(label="Exit", command=win.destroy)
+    menubar.add_cascade(label="File", menu=file_menu)
+    win.config(menu=menubar)
+
