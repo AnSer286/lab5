@@ -59,3 +59,33 @@ def task4():
 
     canvas.bind("<B1-Motion>", draw)
 
+
+def task5():
+    win = tk.Toplevel(root)
+    win.title("Задание 5 - Конвертер")
+    entry = tk.Entry(win)
+    entry.pack()
+    var = tk.StringVar(value="USD")
+    radio_usd = tk.Radiobutton(win, text="USD", variable=var, value="USD")
+    radio_usd.pack()
+    radio_eur = tk.Radiobutton(win, text="EUR", variable=var, value="EUR")
+    radio_eur.pack()
+
+    def convert():
+        try:
+            rub = float(entry.get())
+            if var.get() == "USD":
+                result = rub / 90
+            elif var.get() == "EUR":
+                result = rub / 100
+            label_result.config(text=f"Результат: {result:.2f}")
+        except ValueError:
+            label_result.config(text="Ошибка: введите число")
+        except:
+            label_result.config(text="Ошибка конвертации")
+
+    btn = tk.Button(win, text="Конвертировать", command=convert)
+    btn.pack()
+    label_result = tk.Label(win, text="Результат:")
+    label_result.pack()
+
