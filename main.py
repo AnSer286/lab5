@@ -89,3 +89,14 @@ def task5():
     label_result = tk.Label(win, text="Результат:")
     label_result.pack()
 
+
+root = tk.Tk()
+root.title("Лабораторная работа #5")
+tk.Label(root, text="Выберите задание:").pack(pady=10)
+tk.Button(root, text="Задание 1 - Поле и кнопка", command=task1, width=30).pack(pady=2)
+tk.Button(root, text="Задание 2 - Listbox", command=task2, width=30).pack(pady=2)
+tk.Button(root, text="Задание 3 - Меню", command=task3, width=30).pack(pady=2)
+tk.Button(root, text="Задание 4 - Рисование", command=task4, width=30).pack(pady=2)
+tk.Button(root, text="Задание 5 - Конвертер", command=task5, width=30).pack(pady=2)
+tk.Button(root, text="Выход", command=root.quit, width=30).pack(pady=10)
+root.mainloop()
