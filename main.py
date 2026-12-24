@@ -43,3 +43,19 @@ def task3():
     menubar.add_cascade(label="File", menu=file_menu)
     win.config(menu=menubar)
 
+
+def task4():
+    win = tk.Toplevel(root)
+    win.title("Задание 4 - Рисование")
+    canvas = tk.Canvas(win, width=400, height=300, bg="white")
+    canvas.pack()
+
+    def draw(event):
+        try:
+            x, y = event.x, event.y
+            canvas.create_oval(x - 5, y - 5, x + 5, y + 5, fill="blue")
+        except:
+            pass
+
+    canvas.bind("<B1-Motion>", draw)
+
